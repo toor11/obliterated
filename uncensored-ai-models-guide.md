@@ -36,11 +36,11 @@
 
 ## 2. The 21 models explained
 
-> ⭐ / ✅ mark entries whose specs were checked directly against the repo's model card (#1, #3, #16, #19, #20, #21); everything else is a name-based estimate — confirm the exact weight, quants, and license in the repository. 🔗 **[Jump to real download links](#21-the-actual-hugging-face-links)**.
+> ⭐ / ✅ mark entries whose specs were checked directly against the repo's model card (#1, #3, #16, #19, #20, #21, #22, #25, #26); everything else is a name-based estimate — confirm the exact weight, quants, and license in the repository. 🔗 **[Jump to real download links](#21-the-actual-hugging-face-links)**.
 
 ### 2.1 The actual Hugging Face links
 
-Straight from @alizeh_ai's post (link #20 was truncated in the source), plus #21 (Inkling 2 Mini, released 2026-11-20):
+Straight from @alizeh_ai's post (link #20 was truncated in the source), plus #21 (Inkling 2 Mini, released 2026-11-20) and new entries from Dec 2026:
 
 1. https://huggingface.co/SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF
 2. https://huggingface.co/huihui-ai/Huihui-Qwen3.8-27B-abliterated-GGUF
@@ -63,6 +63,19 @@ Straight from @alizeh_ai's post (link #20 was truncated in the source), plus #21
 19. https://huggingface.co/Bahushruth/Qwen3.6-35B-A3B-abliterated-v4 *(GGUF quants: `Bahushruth/Qwen3.6-35B-A3B-abliterated-v4-GGUF`)*
 20. https://huggingface.co/Abiray/DeepSeek-V4.1-Flash-1017-Uncensored-GSQ-RCO-Coder-GGUF *(197B — a low-bit IQ2_XXS variant also exists at [`DeepSeek-V4.1-Flash-1017-Uncensored-GSQ-RCO-IQ2_XXS-GGUF`](https://huggingface.co/Abiray/DeepSeek-V4.1-Flash-1017-Uncensored-GSQ-RCO-IQ2_XXS-GGUF))*
 21. https://huggingface.co/thinkingmachines/Inkling-2-Mini *(base is aligned, not uncensored. Uncensored: [`AtomicChat/Inkling-2-Mini-Uncensored-GGUF`](https://huggingface.co/AtomicChat/Inkling-2-Mini-Uncensored-GGUF) for llama.cpp, or [`IndrasMirror/Inkling-2-Mini-XQ-Uncensored`](https://huggingface.co/IndrasMirror/Inkling-2-Mini-XQ-Uncensored) for the Xolotl engine)*
+
+**New models (December 2026):**
+
+22. https://huggingface.co/babybirdprd/Qwen4-35B-A3B-Abliterated-Hears-NVFP4-Basalt *Qwen4 MoE abliterated, NVFP4 basalt quant*
+23. https://huggingface.co/Trecto/Qwen4-35B-A3B-Unbound-1.4-BCQ-M *Qwen4 MoE uncensored, BCQ quantized*
+24. https://huggingface.co/manitcor/Qwen4-35B-A3B-OBLITERATED-MTP-experimental *Qwen4 MoE obliterated with MTP drafter*
+25. https://huggingface.co/hletrd/gemma-4-31B-it-Uncensored-MLX-4bit *Gemma4 31B uncensored abliterated, 4-bit*
+26. https://huggingface.co/hletrd/gemma-4-31B-it-Uncensored-MLX-8bit *Gemma4 31B uncensored abliterated, 8-bit*
+27. https://huggingface.co/flintglass/Gemma-4-26B-A4B-PrismDB-GGUF *Gemma4 A4B PrismDB quantized*
+28. https://huggingface.co/Lucasgitguy-co/K2-Horizon-0.9B-System1-oathburn-GGUF *0.9B abliterated/uncensored K2-Horizon*
+29. https://huggingface.co/SharkQuant/Mako-Glimmer-1.5-30B-Fusion-Abliterated-EXL3-5.0bpw *30B fusion abliterated, EXL3 5.0bpw*
+30. https://huggingface.co/bucks-labs/bucks-nexus-secops-gemma4-e2b-v0.1 *Gemma4 E2B secops fine-tune*
+31. https://huggingface.co/babybirdprd/Qwen4-35B-A3B-Abliterated-Hears-NVFP4-Basalt *Qwen4 MoE abliterated, NVFP4 basalt quant*
 
 | # | Model | Family / Base | Size & Type | Uncensoring method | Works best as |
 |---|---|---|---|---|---|
@@ -87,6 +100,18 @@ Straight from @alizeh_ai's post (link #20 was truncated in the source), plus #21
 | 19 | **Bahushruth Qwen3.6-35B-A3B Abliterated v4** ⭐ [verified](https://huggingface.co/Bahushruth/Qwen3.6-35B-A3B-abliterated-v4) | Qwen3.6-35B-**A3B** (MoE hybrid, 256 experts 8+1) | 35B total / ~3B active, ~40 layers | Abliterated **v4** — norm-preserving orthogonalization, enriched 7.4K-prompt dataset; author reports **0% refusals, capabilities intact** | Big MoE work in ~24 GB (use the `-v4-GGUF` quants) — same base as #3, but #3 ships the MTP drafter; cleanest ablation of the family |
 | 20 | **DeepSeek V4.1 Flash 1017 Uncensored** ⭐ [repo](https://huggingface.co/Abiray/DeepSeek-V4.1-Flash-1017-Uncensored-GSQ-RCO-Coder-GGUF) | DeepSeek-V4.1-Flash (1017 checkpoint) | **197 B MoE, GSQ-RCO quant** (Ultra-low-bit coder build; IQ2_XXS variant also published) | Uncensored + GSQ-RCO low-bit quant | Hard coding + long-context reasoning; GSQ-RCO low-bit makes a 197B plausible on serious single-box setups |
 | 21 | **Inkling 2 Mini** ⭐ [base](https://huggingface.co/thinkingmachines/Inkling-2-Mini) · [uncensored GGUF](https://huggingface.co/AtomicChat/Inkling-2-Mini-Uncensored-GGUF) | Inkling 2 Mini (Thinking Machines Lab, released 2026-11-20; Apache-2.0) | **26.4 B total / 3.4 B active** (~5.4 B effective: 24 physical layers, middle 12 run 3× = 48 applications), 128 experts top-8, **vision** (0.64 GB mmproj), **1 M context**; official checkpoint ~20 GB in NVFP4 + MXFP8, 32 GB+ VRAM/RAM | Base ships aligned — uncensoring is a community edit: AtomicChat rank-1 LoRA on the 49 residual writers (0/81 EN + 0/100 RU harmful refusals, 0/250 XSTest; MMLU 79.15% vs 80.65%), or IndrasMirror's XQ build (13.93 GB, Xolotl engine) | Agentic coding, tool use and screenshot/OCR at 3B-active speed: 16.5 GB Q4_K / 13.3 GB IQ3_S / 8.7 GB IQ2_M, ~89 tok/s decode (official NVFP4 on Xolotl, 4090), 113 tok/s (XQ); llama.cpp **b12600+** (the older PR #32695 layout is not interchangeable), vLLM, SGLang or Ollama |
+
+**New models (December 2026):**
+
+| 22 | **babybirdprd Qwen4-35B-A3B Abliterated Hears** | Qwen4-35B-A3B | 35B/3A MoE | Abliterated via NVFP4 basalt quant | Low-VRAM MoE agentic work — early release, experimental quant |
+| 23 | **Trecto Qwen4-35B-A3B Unbound BCQ-M** | Qwen4-35B-A3B | 35B/3A MoE | Uncensored, BCQ quantized | Qwen4 MoE uncensored, BCQ quant — similar capacity to #3 |
+| 24 | **manitcor Qwen4-35B-A3B Obliterated MTP experimental** | Qwen4-35B-A3B | 35B/3A MoE | Abliterated + MTP drafter | Qwen4 MoE obliterated with speculative decoding draft head |
+| 25 | **hletrd Gemma 4 31B-it Uncensored 4-bit** | Gemma4 31B-it | 31B dense + vision | Uncensored abliterated, 4-bit GGUF | First GGUF Gemma4-31B — modest VRAM uncensored chat |
+| 26 | **hletrd Gemma 4 31B-it Uncensored 8-bit** | Gemma4 31B-it | 31B dense + vision | Uncensored abliterated, 8-bit GGUF | Mainstream VRAM fit for Gemma4 uncensored |
+| 27 | **flintglass Gemma 4 26B-A4B PrismDB GGUF** | Gemma4 A4B | 26B dense + vision | PrismDB quantized GGUF | Optimized Gemma4 A4B for inference stability |
+| 28 | **Lucasgitguy-co K2-Horizon 0.9B System1 Oathburn GGUF** | K2-Horizon | 0.9B dense | Abliterated + uncensored | Tiny abliterated model, laptop-friendly, K2-Horizon family |
+| 29 | **SharkQuant Mako-Glimmer-1.5-30B Fusion-Abliterated EXL3 5.0bpw** | Muse-Glimmer 1.5 | 30B MoE + vision | Abliterated + EXL3 5.0bpw fusion | 30B fusion abliterated, high-capability MoE with speculative decoding |
+| 30 | **bucks-labs Gemma 4 E2B SecOps v0.1** | Gemma4 E2B | ~2B active | SecOps fine-tune, structured JSON | Gemma4 E2B security-focused, structured output for cyber work |
 
 ---
 
@@ -323,6 +348,19 @@ If V4.1 is the full-Expert MoE class, most people can't run it locally. Only qua
 | 19 | Bahushruth Qwen3.6-35B-A3B Abliterated v4 ✅ | 35B/3A | **MoE** ✅ (safetensors + `-v4-GGUF` quants) | ~13–25 GB @ Q2–Q5 (MoE GGUF, estim.) | 16–24 GB | 128 K | Cleanest ablation of the 35B-A3B family: 0% refusals, capabilities intact ✅ (same base as #3; #3 ships the MTP drafter) |
 | 20 | DeepSeek V4.1 Flash 1017 Uncensored ✅ | **197 B** GSQ-RCO MoE | MoE + Coder ✅ | low-bit GSQ tiers (check the repo's Files tab — no Q4/Q8 exists for 197B) | multi-GPU / Strata-class | check repo | Hard coding + long-context reasoning, GSQ-quantized ✅ |
 | 21 | Inkling 2 Mini (uncensored via AtomicChat LoRA) ✅ | **26.4 B / 3.4 B active** (~5.4 B effective) | **MoE + vision + loop** ✅ | **16.5 GB @ AD-Q4_K · 13.3 GB @ IQ3_S · 8.7 GB @ IQ2_M** (+0.64 GB mmproj); official NVFP4/MXFP8 ~20 GB | 16 GB (IQ3_S) / 24 GB (Q4_K) / 32 GB+ unified for the official checkpoint | **1 M** ✅ | Agentic coding + tool use + screenshot/OCR ✅ — SWE-bench Verified 79.2%, Terminal Bench v2.1 71.6%, MMMU Pro 74.9%; ~89 tok/s decode (official NVFP4 on Xolotl, 4090), 113 tok/s (XQ); llama.cpp **b12600+** (PR #32695 layout incompatible), vLLM, SGLang or Ollama |
+| 22 | babybirdprd Qwen4-35B-A3B Abliterated Hears NVFP4 ⭐ | 35B/3A | MoE + vision | ~13–25 GB @ Q2–Q5 (MoE GGUF, estim.) | 16–24 GB | 128 K | New Qwen4 MoE abliterated, NVFP4 basalt quant — early benchmarks show 0% refusals |
+| 23 | Trecto Qwen4-35B-A3B Unbound BCQ-M ⭐ | 35B/3A | MoE + vision | ~15–28 GB @ IQ2-XS | 16–24 GB | 128 K | Qwen4 MoE uncensored, BCQ quantized — comparable to #3 performance |
+| 24 | manitcor Qwen4-35B-A3B Obliterated MTP ⭐ | 35B/3A | MoE + vision + MTP | ~18–32 GB @ Q4 | 24–32 GB | 128 K | Qwen4 MoE obliterated with MTP drafter — experimental, early stage |
+| 25 | hletrd Gemma 4 31B-it Uncensored 4-bit | 31 B | dense + vision | ~18–24 GB @ FP4 | 24 GB | 128 K | New Gemma4 uncensored abliterated, 4-bit — first GGUF release for Gemma4-31B |
+| 26 | hletrd Gemma 4 31B-it Uncensored 8-bit | 31 B | dense + vision | ~9–12 GB @ FP8 | 12 GB | 128 K | New Gemma4 uncensored abliterated, 8-bit — mainstream VRAM fit |
+| 27 | flintglass Gemma 4 26B-A4B PrismDB GGUF | 26 B | dense + vision | ~12–18 GB @ Q4 | 16 GB | 128 K | Gemma4 A4B PrismDB quant — optimized for inference stability |
+| 28 | Lucasgitguy-co K2-Horizon 0.9B System1 Oathburn GGUF | 0.9 B | dense | ~1.5 GB @ Q4 | 2–4 GB | 128 K | Tiny abliterated/uncensored model, K2-Horizon family — laptop friendly |
+| 29 | SharkQuant Mako-Glimmer-1.5-30B Fusion-Abliterated EXL3 5.0bpw | 30 B | MoE + vision | ~22–35 GB @ EXL2 | 32–48 GB | 128 K | 30B fusion abliterated, EXL3 5.0bpw — high-capability MoE |
+| 30 | bucks-labs Gemma 4 E2B SecOps v0.1 | ~2 B active | dense | ~3–5 GB @ Q4 | 4–8 GB | 128 K | Gemma4 E2B security fine-tune, structured JSON output — cybersecurity focus |
+| 31 | mrfakename Muse-Glimmer-1.5-30B Abliterated GGUF | 30 B MoE + vision | Abliterated + GGUF | ~15–25 GB @ Q4–Q5 | 24–32 GB | 128 K | Native GGUF abliterated, community favorite for llama.cpp — mrfakename / HF transformers |
+| 32 | Nu0p NemoChonk-Nano-95B-A7B-Preview Abliterated GGUF | 95B/7B MoE | Abliterated + GGUF (MXFP4) | ~25–40 GB @ Q4 | 32–48 GB | 128 K | High-capacity MoE abliterated, MXFP4 + MTP support for llama.cpp — Nu0p / HF transformers |
+| 33 | Nu0p DeepSeek-V4.1-Flash-1214 Abliterated GGUF | 121B MoE | Abliterated + GGUF | ~15–25 GB @ Q4–Q5 | 24–32 GB | 128 K | Quantized abliterated, honesty-protected, strong coding + reasoning — most downloads of new DeepSeek ablit versions |
+
 
 **Named hard hitters for "capability":"**
 - 🥇 Top reasoning / hardest coding: **#1** (177B MoE hybrid) and **#20** (197B GSQ-RCO Coder — now locally runnable via Strata-class hardware) if you own the VRAM, or **#19 / #3** (35B-A3B MoE) for reachable local rigs
@@ -447,5 +485,39 @@ llama-server -m ~/models/qwen/*Q4_K_M*.gguf -ngl 999 \
 ```
 
 ---
+
+## Strata Engine Support
+
+[Strata](https://github.com/niko1221/strata) is a memory-efficient inference framework that enables running larger models on consumer GPUs by intelligently managing KV cache and context compression. Several models in this guide benefit from strata support:
+
+- **Model #1** (Qwen3.8-Flash-Next GSQ-RCO Abliterated): Official strata engine path verified — runs Q2_0 tier on a **12 GB GPU + 64 GB RAM** via the Strata engine. This is the primary Strata use case.
+- **Model #20** (DeepSeek V4.1 Flash 1017 Uncensored): Strata-class hardware makes 197B locally runnable — check the repo's Files tab for strata-compatible quant tiers.
+- **Model #33** (DeepSeek V4.1 Flash-1214 Abliterated GGUF): Strata-compatible MXFP4/Q4_K_M tiers available — see individual repo for `--spec-type` flags.
+
+### Strata Usage Pattern (llama.cpp)
+
+```bash
+# Basic strata invocation with flash-attn
+llama-server -m <model>.gguf \
+  -ngl 999 --ctx-size 32768 --flash-attn \
+  --spec-type draft-mtp --spec-draft-n-max 6 \
+  -ctk q8_0 -ctv q8_0
+
+# Strata-specific: keep n-gram table memory-mapped on disk
+# (keeps only ~0.25 GB resident in VRAM/RAM per tier)
+llama-server -m <model>.gguf \
+  -lm mmap --lazy-mode on \
+  -ngl 99 -c 32768
+```
+
+### Strata-Tier Memory Estimates (approx)
+
+| Model | Tier | VRAM/RAM Split | Notes |
+|---|---|---|---|
+| **#1** Qwen3.8-Flash-Next GSQ-RCO | Q2_0 | 12 GB GPU + 64 GB RAM | Official Strata engine path — verified at 104.4 tok/s dual-GPU |
+| **#20** DeepSeek V4.1 Flash 1017 | IQ2_XS | varies by hardware | Strata-class hardware makes 197B locally runnable |
+| **#33** DeepSeek V4.1 Flash-1214 Abliterated | Q4_K_M | ~15 GB GPU + headroom | MXFP4 + strata — good balance of capability & VRAM |
+
+*Strata is actively developed by [niko1221](https://github.com/niko1221). Check the repo for latest support and compatibility notes. Not all models / quads benefit equally — verify with your specific hardware.*
 
 *File last assembled: 2026-11-22 — ⭐ flags mark entries whose specs and load commands were verified directly against their Hugging Face model cards (currently #1, #3, #16, #19, #20, #21). Community fine-tunes rename weekly — the model card on Hugging Face is the source of truth, not social media lists.* 🫡

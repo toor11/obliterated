@@ -304,6 +304,23 @@ bartowski/Qwen_Qwen3.6-35B-A3B-GGUF|Qwen3.6-35B-A3B-GGUF/quantizations/bartowski
 EOF
 )
 
+MODEL_REPOS["Qwen4-35B-A3B-GGUF"]=$(cat <<EOF
+babybirdprd/Qwen4-35B-A3B-Abliterated-Hears-NVFP4-Basalt|Qwen4-35B-A3B-GGUF/variants/abliterated|
+Trecto/Qwen4-35B-A3B-Unbound-1.4-BCQ-M|Qwen4-35B-A3B-GGUF/variants/uncensored|
+manitcor/Qwen4-35B-A3B-OBLITERATED-MTP-experimental|Qwen4-35B-A3B-GGUF/variants/obliterated-MTP|
+EOF
+)
+
+MODEL_REPOS["Gemma4-26B-A4B-GGUF"]=$(cat <<EOF
+flintglass/Gemma-4-26B-A4B-PrismDB-GGUF|Gemma4-26B-A4B-GGUF/original|
+hletrd/gemma-4-31B-it-Uncensored-MLX-4bit|Gemma4-26B-A4B-GGUF/variants/uncensored-4bit|
+hletrd/gemma-4-31B-it-Uncensored-MLX-8bit|Gemma4-26B-A4B-GGUF/variants/uncensored-8bit|
+govcraft/gemma-4-26b-a4b-copyeditor|Gemma4-26B-A4B-GGUF/variants/copyeditor|
+bucks-labs/bucks-nexus-secops-gemma4-e2b-v0.1|Gemma4-26B-A4B-GGUF/variants/secops|
+Fogrex/fogrexon-rp-26b-ja|Gemma4-26B-A4B-GGUF/variants/roleplay-ja|
+EOF
+)
+
 MODELS=(
     "Qwen3.8-27B"
     "Qwen3.8-Flash-Next"
@@ -311,6 +328,8 @@ MODELS=(
     "DeepSeek-V4.1-Flash-1017"
     "Inkling-2-Mini"
     "Qwen3.6-35B-A3B-GGUF"
+    "Qwen4-35B-A3B-GGUF"
+    "Gemma4-26B-A4B-GGUF"
 )
 
 # ============================================================
